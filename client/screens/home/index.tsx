@@ -163,7 +163,7 @@ export default function HomeScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [pet, setPet] = useState<Pet>({ level: 1, name: '小云朵', mood: 'sleepy', exp: 0 });
-  const [currentMessage, setCurrentMessage] = useState('嗨~我是一颗小蛋蛋，快给我喝水帮我孵化吧！');
+  const [currentMessage, setCurrentMessage] = useState('嗨~我是小云朵，快给我喝水让我变强吧！');
   const [isAnimating, setIsAnimating] = useState(false);
   
   const notificationReceivedListener = useRef<Notifications.EventSubscription | null>(null);
@@ -427,20 +427,10 @@ export default function HomeScreen() {
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 2000);
 
-    // 刚喝完水，弹出"太棒了"鼓励
+    // 刚喝完水，弹出鼓励消息
     setCurrentMessage(PET_DIALOGS.justDrank[Math.floor(Math.random() * PET_DIALOGS.justDrank.length)]);
-
-    // 检查是否是蛋形态需要孵化
-    if (pet.level === 0) {
-      // 蛋形态：完成第一次喝水后孵化
-      const newLevelData = PET_LEVELS[1]; // Lv.1 小水滴
-      await savePet({ ...pet, level: 1, name: newLevelData.name, exp: 1 });
-      setCurrentMessage('哇！我孵化出来啦！我是小水滴！');
-      Alert.alert('孵化成功！', '恭喜！你的小蛋蛋孵化成了小水滴啦！');
-      return;
-    }
     
-    // 正常精灵升级逻辑
+    // 记录喝水并检查升级
     const newPet = { ...pet, exp: pet.exp + 1 };
     await savePet(newPet);
     
@@ -736,7 +726,7 @@ export default function HomeScreen() {
                   }
                 }}
               >
-                <FontAwesome6 name="alarm-clock" size={16} color="#FFF" />
+                <FontAwesome6 name="bell" size={16} color="#FFF" />
                 <Text style={styles.notificationPermissionText}>设置起床提醒</Text>
               </TouchableOpacity>
             )}
@@ -749,7 +739,7 @@ export default function HomeScreen() {
             <View style={styles.levelHeader}>
               <Text style={styles.levelTitle}>精灵成长</Text>
               <Text style={styles.levelSubtitle}>
-                {pet.level === 0 ? '完成1次喝水，帮助蛋蛋孵化！' : '完成更多喝水任务，让精灵进化！'}
+                {pet.level < 3 ? '完成更多喝水任务，让精灵进化！' : '已达到最高等级啦！'}
               </Text>
             </View>
             
