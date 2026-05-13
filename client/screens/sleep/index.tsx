@@ -154,19 +154,22 @@ export default function SleepScreen() {
   const [pet, setPet] = useState({ 
     level: 1, 
     name: '小水水', 
-    mood: 'happy' as const, 
+    mood: 'sleep' as const, 
     exp: 0 
   });
   
   const soundRef = useRef<Audio.Sound | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // 加载宠物数据
+  // 加载宠物数据并设置为睡眠状态
   const loadPetData = async () => {
     try {
       const saved = await AsyncStorage.getItem('@water_pet');
       if (saved) {
-        setPet(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        setPet({ ...parsed, mood: 'sleep' });
+      } else {
+        setPet(prev => ({ ...prev, mood: 'sleep' }));
       }
     } catch (error) {
       console.error('Error loading pet:', error);
