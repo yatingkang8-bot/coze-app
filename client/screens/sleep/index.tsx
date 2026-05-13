@@ -386,7 +386,7 @@ export default function SleepScreen() {
               style={styles.fairyGradient}
             >
               <View style={styles.petTouchable}>
-                <CutePet pet={pet} size={200} message={currentMessage} showMood={true} moodBubbleTop={50} />
+                <CutePet pet={pet} size={200} message={currentMessage} showMood={true} moodBubbleTop={10} />
               </View>
             </LinearGradient>
           </View>
