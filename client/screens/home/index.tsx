@@ -162,7 +162,7 @@ export default function HomeScreen() {
   const [completedTimes, setCompletedTimes] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [pet, setPet] = useState<Pet>({ level: 1, name: '小云朵', mood: 'sleepy', exp: 0 });
+  const [pet, setPet] = useState<Pet>({ level: 1, name: '小云朵', mood: 'normal', exp: 0 });
   const [currentMessage, setCurrentMessage] = useState('嗨~我是小云朵，快给我喝水让我变强吧！');
   const [isAnimating, setIsAnimating] = useState(false);
   
