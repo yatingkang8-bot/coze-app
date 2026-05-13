@@ -501,7 +501,7 @@ export default function HomeScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.greeting}>{pet.name}</Text>
+          <Text style={styles.greeting}>{currentLevel.name}</Text>
           <Text style={styles.date}>
             {currentTime.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' })}
           </Text>
