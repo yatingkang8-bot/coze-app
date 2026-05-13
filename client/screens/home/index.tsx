@@ -89,8 +89,10 @@ const DRINK_SCHEDULE = [
 
 const PET_LEVELS = [
   { level: 1, minExp: 0, size: 100, name: '小云朵', color: '#E8D5FF' },
-  { level: 2, minExp: 3, size: 115, name: '小精灵', color: '#D4B8FF' },
-  { level: 3, minExp: 5, size: 130, name: '精灵王', color: '#C19BFF' },
+  { level: 2, minExp: 3, size: 115, name: '云精灵', color: '#D4B8FF' },
+  { level: 3, minExp: 5, size: 130, name: '星云精灵', color: '#C19BFF' },
+  { level: 4, minExp: 7, size: 145, name: '云精灵王', color: '#A06FFF' },
+  { level: 5, minExp: 9, size: 160, name: '梦幻精灵', color: '#8040FF' },
 ];
 
 const PET_DIALOGS = {
