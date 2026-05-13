@@ -89,10 +89,8 @@ const DRINK_SCHEDULE = [
 
 const PET_LEVELS = [
   { level: 1, minExp: 0, size: 100, name: '小云朵', color: '#E8D5FF' },
-  { level: 2, minExp: 3, size: 115, name: '云精灵', color: '#D4B8FF' },
-  { level: 3, minExp: 5, size: 130, name: '星云精灵', color: '#C19BFF' },
-  { level: 4, minExp: 7, size: 145, name: '云精灵王', color: '#A06FFF' },
-  { level: 5, minExp: 9, size: 160, name: '梦幻精灵', color: '#8040FF' },
+  { level: 2, minExp: 3, size: 115, name: '小精灵', color: '#D4B8FF' },
+  { level: 3, minExp: 5, size: 130, name: '精灵王', color: '#C19BFF' },
 ];
 
 const PET_DIALOGS = {
@@ -745,9 +743,8 @@ export default function HomeScreen() {
             
             <View style={styles.levelProgress}>
               {PET_LEVELS.map((l) => {
-                // 蛋形态(level 0)的解锁条件：始终解锁（已完成）
-                // 其他形态：需要完成 >= minExp 杯水
-                const isUnlocked = l.level === 0 ? true : completedCount >= l.minExp;
+                // 形态解锁条件：需要完成 >= minExp 杯水
+                const isUnlocked = completedCount >= l.minExp;
                 const isCurrentLevel = pet.level === l.level;
                 
                 return (
@@ -761,7 +758,7 @@ export default function HomeScreen() {
                         styles.levelDotText,
                         isUnlocked && { color: '#FFF' }
                       ]}>
-                        {l.level === 0 ? '0' : l.level}
+                        {l.level}
                       </Text>
                     </View>
                     <Text style={[
