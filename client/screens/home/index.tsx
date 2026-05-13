@@ -77,14 +77,14 @@ const SETTINGS = {
 };
 
 const DRINK_SCHEDULE = [
-  { offsetMinutes: 0, label: '起床第一杯', desc: '清理肠胃、促进新陈代谢', amount: '200-300ml' },
-  { offsetMinutes: 150, label: '第二杯', desc: '肠道排毒，养颜通便', amount: '200ml' },
-  { offsetMinutes: 270, label: '第三杯', desc: '提神醒脑，补充水分', amount: '200-300ml' },
-  { offsetMinutes: 420, label: '第四杯', desc: '促进消化、帮助减肥', amount: '200ml' },
-  { offsetMinutes: 510, label: '第五杯', desc: '提神醒脑、舒缓疲劳', amount: '200-300ml' },
-  { offsetMinutes: 630, label: '第六杯', desc: '缓解下午疲劳、养足气神', amount: '200-300ml' },
-  { offsetMinutes: 750, label: '第七杯', desc: '加快脂肪消耗，帮助减肥', amount: '200ml' },
-  { offsetMinutes: 1020, label: '第八杯', desc: '预防血稠、增进血液循环', amount: '200ml' },
+  { offsetMinutes: 0, label: '第一杯', desc: '7:00左右 | 清理肠胃、促进新陈代谢', amount: '200-300ml' },
+  { offsetMinutes: 120, label: '第二杯', desc: '9:00左右 | 补充上午水分', amount: '200ml' },
+  { offsetMinutes: 180, label: '第三杯', desc: '10:00左右 | 提神醒脑', amount: '200-300ml' },
+  { offsetMinutes: 240, label: '第四杯', desc: '11:00左右 | 促进消化', amount: '200ml' },
+  { offsetMinutes: 390, label: '第五杯', desc: '13:30左右 | 午餐后帮助消化', amount: '200-300ml' },
+  { offsetMinutes: 480, label: '第六杯', desc: '15:00左右 | 缓解下午疲劳', amount: '200-300ml' },
+  { offsetMinutes: 600, label: '第七杯', desc: '17:00左右 | 补充傍晚水分', amount: '200ml' },
+  { offsetMinutes: 780, label: '第八杯', desc: '20:00左右 | 预防血稠、睡前补水', amount: '200ml' },
 ];
 
 const PET_LEVELS = [
