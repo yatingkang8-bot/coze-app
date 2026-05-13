@@ -106,7 +106,7 @@ export default function CutePet({
           ]}
         >
           <Text style={styles.moodText}>
-            {pet.mood === 'love' ? 'LOVE' : pet.mood === 'happy' ? 'HAPPY' : 'SLEEP'}
+            {pet.mood === 'love' ? 'LOVE' : pet.mood === 'happy' ? 'HAPPY' : pet.mood === 'sleep' ? 'SLEEP' : pet.mood === 'normal' ? '' : pet.mood === 'sleepy' ? '' : pet.mood === 'excited' ? 'EXCITED' : ''}
           </Text>
         </Animated.View>
       )}

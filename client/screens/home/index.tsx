@@ -397,7 +397,7 @@ export default function HomeScreen() {
       
       Notifications.scheduleNotificationAsync({
         content: {
-          title: `💧 喝水提醒 - ${schedule.label}`,
+          title: `喝水提醒 - ${schedule.label}`,
           body: `${schedule.desc}，建议饮水量 ${schedule.amount}`,
           sound: true,
           priority: Notifications.AndroidNotificationPriority.HIGH,
@@ -526,7 +526,7 @@ export default function HomeScreen() {
                   pet={pet}
                   size={200}
                   message={currentMessage}
-                  showMood={pet.level === 0 ? false : true}
+                  showMood={pet.mood !== 'normal' && pet.mood !== 'sleepy'}
                 />
               </TouchableOpacity>
 
@@ -552,7 +552,7 @@ export default function HomeScreen() {
                     style={styles.drinkButton}
                     onPress={handleDrink}
                   >
-                    <FontAwesome6 name="hand-pointer" size={24} color={COLORS.primary} />
+                    <FontAwesome6 name="droplet" size={24} color={COLORS.primary} />
                     <Text style={styles.drinkButtonText}>喝水</Text>
                   </TouchableOpacity>
                 </View>
