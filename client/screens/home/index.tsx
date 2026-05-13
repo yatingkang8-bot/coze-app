@@ -492,7 +492,7 @@ export default function HomeScreen() {
     );
   }
 
-  const currentLevel = PET_LEVELS[Math.min(pet.level, PET_LEVELS.length - 1)];
+  const currentLevel = PET_LEVELS[pet.level - 1];
 
   return (
     <Screen>
